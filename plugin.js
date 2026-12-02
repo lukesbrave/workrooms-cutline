@@ -1,9 +1,10 @@
 // Cutline Review: Cutline (BraveBrand's video editor) inside Workrooms.
 // Cutline runs on Brave-HQ and is published at https://cutline.bravebrand.com behind Cloudflare Access (email login).
 // The plugin shows that site in Workrooms' embedded browser, which keeps its own login: sign in once and it stays.
-// A page in the left rail opens Cutline; Cutline links posted in a conversation open it in a panel beside the chat.
+// A button in each conversation's header opens Cutline in a panel beside the chat, as do Cutline links posted in it.
+// There is no rail/dock entry on purpose: Cutline lives beside a chat, so agent chats stay open next to it.
 
-export const inject = ["react", "pages", "panels"];
+export const inject = ["react", "panels"];
 
 const BASE = "https://cutline.bravebrand.com";
 const LINK = /^https:\/\/cutline\.bravebrand\.com(\/|$|#|\?)/;
@@ -44,22 +45,6 @@ export function apply(ctx) {
         '<path d="M8 4l0 16"/><path d="M16 4l0 16"/><path d="M4 8l4 0"/><path d="M4 16l4 0"/>' +
         '<path d="M4 12l16 0"/><path d="M16 8l4 0"/><path d="M16 16l4 0"/></svg>',
     );
-
-  // The entry in the far-left rail, beside Buzz's own destinations.
-  ctx.pages.register({
-    id: "review",
-    title: "Cutline",
-    primary: true,
-    placement: "dock",
-    // The whole content area, edge to edge, rather than a centred reading column.
-    layout: "workspace",
-    // Keep the Messages sidebar beside Cutline, so a conversation is a click away.
-    conversationNavigation: true,
-    icon: ICON,
-    component: function CutlinePage() {
-      return h(Cutline, { url: `${BASE}/` });
-    },
-  });
 
   /** A button in every conversation's header: Cutline opens in the side column, the chat stays open beside it. */
   function Launcher({ toggle, pressed }) {
