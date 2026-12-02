@@ -1,0 +1,7 @@
+{
+  "id": "bravebrand.cutline-review",
+  "name": "Cutline Review",
+  "apiVersion": 1,
+  "description": "Cutline, BraveBrand's video editor, inside Workrooms: record, edit and review at cutline.bravebrand.com without leaving the app.",
+  "discovery": { "category": "video", "tags": ["cutline", "video", "review"] }
+}
