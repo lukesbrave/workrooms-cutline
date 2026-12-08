@@ -13,7 +13,7 @@ const STORAGE = "cutline";
 export function apply(ctx) {
   const React = ctx.react;
   const h = React.createElement;
-  // The embedded browser exists only in the macOS desktop app. The host wraps a service's functions each time they are
+  // The embedded browser exists in the Mac and Windows desktop apps (Windows from the release with bravebrand-buzz PR #1). The host wraps a service's functions each time they are
   // read, so the View component is taken once here: read on every render it would be a new component and remount.
   const browser = ctx.browser || ctx.reflect.get("browser");
   const available = !!(browser && browser.available);
@@ -31,7 +31,7 @@ export function apply(ctx) {
     return h(
       "div",
       { style: { padding: "var(--space-panel-inset)" } },
-      h("p", null, "Cutline opens inside Workrooms only in the Mac desktop app."),
+      h("p", null, "Cutline opens inside Workrooms in the desktop app on Mac and Windows. On Windows, update Workrooms to the latest version."),
       h("p", null, h("a", { href: url, target: "_blank", rel: "noreferrer" }, "Open Cutline in your browser")),
     );
   }
