@@ -14,4 +14,4 @@ Updates: press **Update** on the plugin.
 
 ## Access it asks for
 
-None beyond Workrooms' own embedded browser (macOS desktop app).
+None beyond Workrooms' own embedded browser (desktop app on macOS, and on Windows from the Workrooms release that adds it).
